@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import app_config
+from text_io import write_text_crlf
 
 ROWS_96 = ('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H')
 
@@ -222,8 +223,8 @@ def main(config_path='config.json', output_dir=None, base_dir=None, log=print, c
             metadata_dict[plate_name] = final_metadata
             save_plate_csv(plate_data, output_file, log=log)
             column_values = observations_column(plate_data)
-            column_file.write_text(
-                '\n'.join(column_values) + '\n', encoding='utf-8'
+            write_text_crlf(
+                column_file, '\n'.join(column_values) + '\n'
             )
             log(f'Создан столбец наблюдений: {column_file.name}')
     finally:

@@ -4,7 +4,6 @@ import pytest
 
 import tools
 
-
 # Ground truth from Bio-Rad T100 / CFX gradient UI screenshots.
 T100_CASES = {
     (65, 55): {

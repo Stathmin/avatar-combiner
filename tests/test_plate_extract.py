@@ -1,10 +1,10 @@
 """AV-10: row-major plate observation columns for clipboard paste."""
 
+import shutil
 from pathlib import Path
 
 import extract_plates_from_excel as extract
 import run_pipeline
-import shutil
 
 WORKBOOK = Path(__file__).resolve().parents[1] / 'src' / 'планшеты соя пробелы.xlsx'
 

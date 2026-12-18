@@ -733,7 +733,7 @@ def build_app(base_dir):
                     {},
                     label=tr('extract_plate'),
                 ).props('outlined dense').mark('extract_plate')
-                extract_button = ui.button(
+                ui.button(
                     tr('extract_copy'),
                     on_click=lambda: copy_plate_column(),
                 ).props('color=primary unelevated dense').mark('extract_copy')

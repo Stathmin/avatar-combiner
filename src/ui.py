@@ -28,6 +28,7 @@ import tool_reports
 import tools as genetics
 from i18n import TEXT
 from run_pipeline import __version__, application_dir, next_result_number
+from text_io import write_text_crlf
 
 
 def copy_text_to_clipboard(text):
@@ -1288,7 +1289,7 @@ class App:
         else:
             # Fallback: keep a paste-ready file next to the result.
             fallback = folder / 'plates_column_clipboard.txt'
-            fallback.write_text(text + '\n', encoding='utf-8')
+            write_text_crlf(fallback, text + '\n')
             self.notice = (f"{self.t['clipboard_failed']}: {fallback.name}", 'warning')
 
     def do_run(self):

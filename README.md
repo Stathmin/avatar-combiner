@@ -127,6 +127,10 @@ Results («What is in «Результат N»»).
 | `combined_384_plate_ids.txt` | Только ID, по одному в строке, порядок A1…P24 |
 | `manifest.json` | Паспорт запуска: версия, время, Excel, листы, диапазон |
 
+Текстовые выходы (`plate*_column.txt`, `combined_384_plate_ids.txt`) пишутся с
+CRLF на любой ОС — чтобы Notepad и Bio-Rad CFX Manager на Windows не теряли
+пустые лунки и переносы строк при копировании.
+
 ## Настройка
 
 Файл Excel находится автоматически: программа берёт первый `.xlsx`/`.xlsm` из

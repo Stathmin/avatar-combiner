@@ -5,9 +5,10 @@
 """
 
 import csv
-import os
 import sys
 from pathlib import Path
+
+from text_io import write_text_crlf
 
 
 def convert_row_interleaved(old_row, plate_num, column):
@@ -251,10 +252,8 @@ def create_id_list(input_file, output_file, log=print):
         print(f"Ошибка: файл '{input_file}' не найден.", file=sys.stderr)
         sys.exit(1)
     
-    # Записываем ID в столбик без заголовка
-    with open(output_file, 'w', encoding='utf-8') as f:
-        for sample_id in ids:
-            f.write(sample_id + '\n')
+    # Записываем ID в столбик без заголовка (CRLF для CFX/Notepad на Windows)
+    write_text_crlf(output_file, ''.join(sample_id + '\n' for sample_id in ids))
     
     log(f"Список ID создан: '{output_file}' ({len(ids)} образцов)")
 
